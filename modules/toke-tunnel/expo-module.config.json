@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android", "web"],
+  "ios": {
+    "modules": ["TokeTunnelModule"]
+  },
+  "android": {
+    "modules": ["TokeTunnelModule"]
+  }
+}
