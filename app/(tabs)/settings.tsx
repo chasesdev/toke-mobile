@@ -10,7 +10,6 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 
 interface SettingItem {
   id: string;
@@ -201,12 +200,7 @@ export default function SettingsScreen() {
 
       {/* Profile Section */}
       <View style={styles.profileSection}>
-        <LinearGradient
-          colors={['#7c3aed', '#a78bfa']}
-          style={styles.profileGradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-        >
+        <View style={styles.profileGradient}>
           <View style={styles.profileContent}>
             <View style={styles.profileAvatar}>
               <Text style={styles.profileInitial}>U</Text>
@@ -219,7 +213,7 @@ export default function SettingsScreen() {
               <Text style={styles.signInText}>Sign In</Text>
             </TouchableOpacity>
           </View>
-        </LinearGradient>
+        </View>
       </View>
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
@@ -280,6 +274,9 @@ const styles = StyleSheet.create({
   },
   profileGradient: {
     padding: 20,
+    overflow: 'hidden',
+    position: 'relative',
+    backgroundColor: '#7c3aed',
   },
   profileContent: {
     flexDirection: 'row',

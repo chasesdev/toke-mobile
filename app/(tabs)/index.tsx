@@ -11,7 +11,6 @@ import {
   SafeAreaView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 
 interface Message {
   id: string;
@@ -30,11 +29,13 @@ export default function ChatScreen() {
     },
   ]);
   const [inputText, setInputText] = useState('');
-  const [isConnected, setIsConnected] = useState(false);
+  const [isConnected] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
 
   const sendMessage = () => {
-    if (!inputText.trim()) return;
+    if (!inputText.trim()) {
+      return;
+    }
 
     const newMessage: Message = {
       id: Date.now().toString(),
@@ -47,7 +48,7 @@ export default function ChatScreen() {
     setInputText('');
 
     // Simulate AI response
-    setTimeout(() => {
+    globalThis.setTimeout(() => {
       const aiResponse: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
@@ -61,7 +62,9 @@ export default function ChatScreen() {
   };
 
   useEffect(() => {
-    scrollViewRef.current?.scrollToEnd({ animated: true });
+    if (scrollViewRef.current) {
+      (scrollViewRef.current as any).scrollToEnd({ animated: true });
+    }
   }, [messages]);
 
   const renderMessage = (message: Message) => {
@@ -80,14 +83,9 @@ export default function ChatScreen() {
           isSystem && styles.systemMessageBubble,
         ]}>
           {isUser ? (
-            <LinearGradient
-              colors={['#7c3aed', '#a78bfa']}
-              style={styles.userGradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            >
+            <View style={styles.userGradient}>
               <Text style={styles.messageText}>{message.content}</Text>
-            </LinearGradient>
+            </View>
           ) : (
             <Text style={[
               styles.messageText,
@@ -157,18 +155,13 @@ export default function ChatScreen() {
               onPress={sendMessage}
               disabled={!inputText.trim()}
             >
-              <LinearGradient
-                colors={inputText.trim() ? ['#7c3aed', '#a78bfa'] : ['#374151', '#374151']}
-                style={styles.sendGradient}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-              >
+              <View style={[styles.sendGradient, { backgroundColor: inputText.trim() ? '#7c3aed' : '#374151' }]}>
                 <Ionicons 
                   name="send" 
                   size={20} 
                   color={inputText.trim() ? '#ffffff' : '#6b7280'} 
                 />
-              </LinearGradient>
+              </View>
             </TouchableOpacity>
           </View>
         </View>
@@ -254,6 +247,9 @@ const styles = StyleSheet.create({
   userGradient: {
     borderRadius: 16,
     padding: 12,
+    overflow: 'hidden',
+    position: 'relative',
+    backgroundColor: '#7c3aed',
   },
   messageText: {
     color: '#e5e7eb',
@@ -303,5 +299,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden',
+    position: 'relative',
+    backgroundColor: '#7c3aed',
   },
 });

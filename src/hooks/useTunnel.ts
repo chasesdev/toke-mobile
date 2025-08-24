@@ -114,7 +114,7 @@ export function useTunnel() {
   const getBestConnection = useCallback((): TunnelConnection | null => {
     const connected = connections.filter(c => c.status === TunnelStatus.CONNECTED);
     
-    if (connected.length === 0) return null;
+    if (connected.length === 0) {return null;}
 
     // Prefer P2P connections
     const p2pConnections = connected.filter(c => c.isP2P);

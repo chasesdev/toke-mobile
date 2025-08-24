@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn add:*)",
+      "WebSearch",
+      "Bash(yarn type-check)",
+      "WebFetch(domain:docs.swmansion.com)",
+      "WebFetch(domain:github.com)",
+      "Read(//Users/cd/github/toke/**)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

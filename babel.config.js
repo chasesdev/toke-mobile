@@ -5,8 +5,8 @@ module.exports = function (api) {
     plugins: [
       // Required for expo-router
       'expo-router/babel',
-      // Required for react-native-reanimated (must be last)
       '@babel/plugin-proposal-export-namespace-from',
+      // Required for react-native-reanimated v3
       'react-native-reanimated/plugin',
     ],
   };

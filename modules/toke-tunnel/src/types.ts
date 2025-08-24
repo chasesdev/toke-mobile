@@ -1,4 +1,4 @@
-import type { ViewProps } from 'react-native';
+import type { ViewStyle } from 'react-native';
 
 export interface TunnelConfig {
   sessionId: string;
@@ -53,6 +53,7 @@ export interface TunnelStatusEvent {
   error?: string;
 }
 
-export interface TokeTunnelViewProps extends ViewProps {
+export interface TokeTunnelViewProps {
   name: string;
+  style?: ViewStyle;
 }

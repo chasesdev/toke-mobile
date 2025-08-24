@@ -16,15 +16,15 @@ export default function TabLayout() {
           height: Platform.OS === 'ios' ? 90 : 60,
           paddingBottom: Platform.OS === 'ios' ? 30 : 5,
           paddingTop: 5,
-        },
+        } as any,
         headerStyle: {
           backgroundColor: '#1a1a1a',
           borderBottomColor: '#2e2e2e',
-        },
+        } as any,
         headerTintColor: '#ffffff',
         headerTitleStyle: {
           fontWeight: '600',
-        },
+        } as any,
       }}>
       <Tabs.Screen
         name="index"

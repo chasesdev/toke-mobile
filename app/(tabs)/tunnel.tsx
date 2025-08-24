@@ -245,12 +245,7 @@ export default function TunnelScreen() {
             onPress={scanForDevices}
             disabled={isScanning}
           >
-            <LinearGradient
-              colors={['#7c3aed', '#a78bfa']}
-              style={styles.actionGradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            >
+            <View style={styles.actionGradient}>
               {isScanning ? (
                 <ActivityIndicator color="#ffffff" />
               ) : (
@@ -259,7 +254,7 @@ export default function TunnelScreen() {
               <Text style={styles.actionButtonText}>
                 {isScanning ? 'Scanning...' : 'Scan QR Code'}
               </Text>
-            </LinearGradient>
+            </View>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.secondaryButton}>
@@ -464,6 +459,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 16,
     gap: 12,
+    overflow: 'hidden',
+    position: 'relative',
+    backgroundColor: '#7c3aed',
   },
   actionButtonText: {
     fontSize: 16,

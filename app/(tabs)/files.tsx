@@ -19,7 +19,7 @@ interface FileItem {
 }
 
 export default function FilesScreen() {
-  const [currentPath, setCurrentPath] = useState('/Users/developer/workspace');
+  const [currentPath] = useState('/Users/developer/workspace');
   const [files] = useState<FileItem[]>([
     {
       id: '1',
@@ -55,7 +55,7 @@ export default function FilesScreen() {
 
   const formatFileSize = (bytes: number) => {
     const sizes = ['B', 'KB', 'MB', 'GB'];
-    if (bytes === 0) return '0 B';
+    if (bytes === 0) {return '0 B';}
     const i = Math.floor(Math.log(bytes) / Math.log(1024));
     return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
   };
@@ -86,7 +86,7 @@ export default function FilesScreen() {
   };
 
   const getFileIconColor = (item: FileItem) => {
-    if (item.type === 'folder') return '#7c3aed';
+    if (item.type === 'folder') {return '#7c3aed';}
     
     const ext = item.name.split('.').pop()?.toLowerCase();
     switch (ext) {

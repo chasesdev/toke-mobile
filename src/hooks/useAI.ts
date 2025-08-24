@@ -10,7 +10,7 @@ export function useAI() {
 
   // 🚀 Send Message with Smart Routing
   const sendMessage = useCallback(async (message: string): Promise<AIResponse | null> => {
-    if (!message.trim()) return null;
+    if (!message.trim()) {return null;}
 
     // Add user message immediately
     const userMessage: AIMessage = {

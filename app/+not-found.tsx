@@ -9,7 +9,7 @@ export default function NotFoundScreen() {
       <View style={styles.container}>
         <Ionicons name="warning" size={64} color="#ef4444" />
         <Text style={styles.title}>This screen doesn't exist.</Text>
-        <Link href="/" style={styles.link}>
+        <Link href="/" asChild>
           <Text style={styles.linkText}>Go to home screen!</Text>
         </Link>
       </View>
@@ -32,12 +32,10 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 32,
   },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
   linkText: {
     fontSize: 14,
     color: '#7c3aed',
+    paddingVertical: 15,
+    marginTop: 15,
   },
 });
